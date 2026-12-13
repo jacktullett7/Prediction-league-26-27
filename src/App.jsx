@@ -58,6 +58,12 @@ export default function App() {
   const standings = [...data.players].sort((a, b) => b.points - a.points);
   const playerName = (id) => data.players.find((p) => p.id === id)?.name || "—";
   const totalPlayers = data.players.length;
+  const moveFor = (id, pos) => {
+    const h = data.positionHistory || [];
+    if (h.length < 2) return null;
+    const prev = h[h.length - 2].order.indexOf(id) + 1;
+    return prev > 0 ? prev - pos : null;
+  };
   const cupRd = cupRound === "qf" ? data.cupQF : data.cupRO12;
   const isDrawn = (r) => { const s = parseScore(r); return !!s && s[0] === s[1]; };
   const replayTies = (data.cupDraw?.ties || []).filter((t) => isDrawn(t.result));
@@ -388,8 +394,8 @@ export default function App() {
               <h2 className="disp" style={{ fontSize: 15, margin: 0 }}>League table</h2>
             </div>
             <div>
-              <div style={{ display: "grid", gridTemplateColumns: "40px 1fr 70px", padding: "8px 18px", fontSize: 11 }} className="eyebrow">
-                <span>Pos</span><span>Player</span><span style={{ textAlign: "right" }}>Pts</span>
+              <div style={{ display: "grid", gridTemplateColumns: "40px 1fr 44px 70px", padding: "8px 18px", fontSize: 11 }} className="eyebrow">
+                <span>Pos</span><span>Player</span><span style={{ textAlign: "center" }}>+/-</span><span style={{ textAlign: "right" }}>Pts</span>
               </div>
               {standings.map((p, i) => {
                 const pos = i + 1;
@@ -398,9 +404,19 @@ export default function App() {
                 const isRelegation = pos > total - 3;
                 const posColor = isRelegation ? "#C23B3B" : isPrize ? "var(--amber)" : "#8a897c";
                 return (
-                  <div key={p.id} className="row-line" style={{ display: "grid", gridTemplateColumns: "40px 1fr 70px", alignItems: "center", padding: "10px 18px", gap: 8 }}>
+                  <div key={p.id} className="row-line" style={{ display: "grid", gridTemplateColumns: "40px 1fr 44px 70px", alignItems: "center", padding: "10px 18px", gap: 8 }}>
                     <span className="mono" style={{ fontWeight: 700, color: posColor }}>{pos}</span>
                     <span style={{ fontWeight: 600 }}>{p.name}</span>
+                    {(() => {
+                      const m = moveFor(p.id, pos);
+                      if (m === null) return <span />;
+                      const c = m > 0 ? "#2E8B57" : m < 0 ? "#C23B3B" : "#8a897c";
+                      return (
+                        <span className="mono" style={{ textAlign: "center", fontSize: 11, fontWeight: 700, color: c, whiteSpace: "nowrap" }}>
+                          {m > 0 ? "▲" : m < 0 ? "▼" : "▬"}{m !== 0 ? Math.abs(m) : ""}
+                        </span>
+                      );
+                    })()}
                     <span className="mono" style={{ textAlign: "right", fontWeight: 700 }}>{p.points}</span>
                   </div>
                 );
