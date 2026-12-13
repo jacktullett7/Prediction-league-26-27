@@ -52,7 +52,7 @@ export default function App() {
   const [openWildcard, setOpenWildcard] = useState(null);
   const [openGraph, setOpenGraph] = useState(null);
   const [tab, setTab] = useState("league");
-  const [cupRound, setCupRound] = useState("sf");
+  const [cupRound, setCupRound] = useState("final");
 
   const players = [...data.players].sort((a, b) => a.name.localeCompare(b.name));
   const standings = [...data.players].sort((a, b) => b.points - a.points);
@@ -110,6 +110,7 @@ export default function App() {
 
   const heroValue = tab === "cup" ? (data.cupDraw?.heroValue || data.cupDraw?.roundShort || "RO24") : String(data.gameweek.number).padStart(2, "0");
   const heroDeadline = tab === "cup" ? data.cupDraw?.deadline : data.gameweek.deadline;
+  const heroDeadlineText = tab === "cup" ? data.cupDraw?.deadlineText : null;
 
   const getPositionSeries = (playerId) => {
     if (!data.positionHistory) return [];
@@ -165,7 +166,7 @@ export default function App() {
             </div>
             <div style={{ borderLeft: "1px solid rgba(255,255,255,0.15)", paddingLeft: 18 }}>
               <div className="eyebrow" style={{ color: "#C7CEDA" }}>{tab === "cup" ? "Prediction deadline" : "Picks deadline"}</div>
-              <div className="mono" style={{ fontSize: tab === "cup" ? 17 : 20, fontWeight: 700 }}>{heroDeadline ? fmtDeadline(heroDeadline) : (tab === "cup" ? "TBA" : "TBC")}</div>
+              <div className="mono" style={{ fontSize: tab === "cup" ? 17 : 20, fontWeight: 700 }}>{heroDeadlineText ? heroDeadlineText : heroDeadline ? fmtDeadline(heroDeadline) : (tab === "cup" ? "TBA" : "TBC")}</div>
               {heroDeadline && daysUntil(heroDeadline) !== null && (
                 <div style={{ fontSize: 13, color: "#C7CEDA", marginTop: 2 }}>
                   {daysUntil(heroDeadline) > 0
@@ -210,16 +211,16 @@ export default function App() {
         {tab === "cup" && (
           <div>
             {/* ROUND TABS */}
-            <div style={{ display: "flex", gap: 8, marginTop: 20, overflowX: "auto" }}>
-              {[["ro24", data.cupDraw?.roundShort || "RO24"], ["replays", "Replays"], ["ro12", "RO12"], ["qf", "QF"], ["sf", "SF"]].map(([key, label]) => {
+            <div style={{ display: "flex", gap: 6, marginTop: 20, overflowX: "auto" }}>
+              {[["ro24", data.cupDraw?.roundShort || "RO24"], ["replays", "Replays"], ["ro12", "RO12"], ["qf", "QF"], ["sf", "SF"], ["final", "Final"]].map(([key, label]) => {
                 const active = cupRound === key;
                 return (
                   <button key={key} onClick={() => setCupRound(key)} style={{
-                    flex: 1, padding: "10px 12px", cursor: "pointer", font: "inherit", borderRadius: 999, whiteSpace: "nowrap",
+                    flex: 1, padding: "10px 6px", cursor: "pointer", font: "inherit", borderRadius: 999, whiteSpace: "nowrap",
                     border: active ? "1px solid var(--navy)" : "1px solid var(--line)",
                     background: active ? "var(--navy)" : "#fff", color: active ? "#F6F4EC" : "var(--ink)"
                   }}>
-                    <span className="disp" style={{ fontSize: 13.5, letterSpacing: "0.02em" }}>{label}</span>
+                    <span className="disp" style={{ fontSize: 12.5, letterSpacing: "0.01em" }}>{label}</span>
                   </button>
                 );
               })}
@@ -318,19 +319,26 @@ export default function App() {
             )}
 
         {cupRound === "sf" && data.cupSF && (
+              <section style={{ marginTop: 20, background: "#fff", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 18px" }} className="fade-in">
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <Swords size={16} color="var(--amber)" />
+                  <h2 className="disp" style={{ fontSize: 15, margin: 0 }}>{data.cupSF.round} results</h2>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 10, marginTop: 14 }}>
+                  {(data.cupSF.ties || []).map((t) => renderTie(t, t.result, { winnerId: t.winnerId, note: t.note }))}
+                </div>
+              </section>
+            )}
+
+        {cupRound === "final" && data.cupFinal && (
               <section style={{ marginTop: 20, background: "#fff", border: "1px solid var(--amber)", borderRadius: 10, padding: "16px 18px" }} className="fade-in">
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <Trophy size={16} color="var(--amber)" />
-                  <h2 className="disp" style={{ fontSize: 15, margin: 0 }}>{data.cupSF.round}</h2>
+                  <h2 className="disp" style={{ fontSize: 15, margin: 0 }}>{data.cupFinal.round}</h2>
                 </div>
-                <div style={{ fontSize: 13, color: "#6b6a5e", margin: "6px 0 14px" }}>Predictions due TBA · Semi finals draw coming soon</div>
-                <div className="eyebrow" style={{ marginBottom: 8 }}>The last 4 ({data.cupSF.playerIds.length})</div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
-                  {data.cupSF.playerIds.map((id) => (
-                    <div key={id} style={{ border: "1px solid var(--line)", borderRadius: 8, padding: "10px 12px", fontSize: 13.5, fontWeight: 600, lineHeight: 1.25 }}>
-                      {playerName(id)}
-                    </div>
-                  ))}
+                <div style={{ fontSize: 13, color: "#6b6a5e", margin: "6px 0 14px" }}>Predictions due {data.cupFinal.playBy}</div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10 }}>
+                  {data.cupFinal.ties.map((t) => renderTie(t, t.result, {}))}
                 </div>
               </section>
             )}

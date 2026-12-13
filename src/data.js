@@ -10,9 +10,10 @@ const data = {
     round: "Round of 24",
     roundShort: "RO24",
     heroLabel: "Round",
-    heroValue: "SF",
+    heroValue: "Final",
     replayDates: "20/21 October 2026",
     deadline: null,
+    deadlineText: "19/20 January 2027",
     fixtures: [],
     playBy: "13/14 October 2026",
     ties: [
@@ -62,6 +63,19 @@ const data = {
     round: "Semi Finals",
     roundShort: "SF",
     playerIds: ["p20", "p14", "p23", "p1"],
+    ties: [
+      { id: "s1", homeId: "p1", awayId: "p20", result: "4-3" },
+      { id: "s2", homeId: "p14", awayId: "p23", result: "5-4" },
+    ],
+  },
+  cupFinal: {
+    round: "Final",
+    roundShort: "Final",
+    playerIds: ["p1", "p14"],
+    playBy: "19/20 January 2027",
+    ties: [
+      { id: "f1", homeId: "p1", awayId: "p14", result: null },
+    ],
   },
   predictionsOfWeek: [
     { id: "pw1", playerId: "p13", prediction: "Stoke 1-0 West Brom" },
