@@ -97,8 +97,8 @@ const data = {
   ],
   players: [
     { id: "p20", name: "Davo Witts", points: 168 },
+    { id: "p23", name: "Will McMahon", points: 145 },
     { id: "p13", name: "Luke Witts", points: 144 },
-    { id: "p23", name: "Will McMahon", points: 141 },
     { id: "p10", name: "Cameron Lawsey", points: 139 },
     { id: "p21", name: "Ryan Gardiner", points: 139 },
     { id: "p24", name: "Jack Tullett", points: 134 },
@@ -137,7 +137,7 @@ const data = {
     { week: 12, order: ["p20","p13","p24","p1","p4","p16","p22","p7","p21","p10","p3","p17","p23","p15","p18","p6","p5","p11","p9","p8","p19","p2","p12","p14"] },
     { week: 13, order: ["p20","p13","p23","p24","p16","p1","p4","p7","p10","p22","p21","p15","p6","p18","p3","p11","p5","p17","p12","p19","p8","p2","p9","p14"] },
     { week: 14, order: ["p20","p13","p23","p24","p16","p10","p7","p22","p4","p21","p1","p18","p6","p3","p15","p5","p12","p2","p17","p11","p8","p19","p9","p14"] },
-    { week: 15, order: ["p20","p13","p23","p10","p21","p24","p22","p18","p16","p4","p7","p1","p2","p17","p15","p12","p8","p6","p3","p11","p5","p19","p9","p14"] },
+    { week: 15, order: ["p20","p23","p13","p10","p21","p24","p22","p18","p16","p4","p7","p1","p2","p17","p15","p12","p8","p6","p3","p11","p5","p19","p9","p14"] },
   ],
   cups: [
     { id: "c1", name: "Prediction League Cup", status: "In progress" },
