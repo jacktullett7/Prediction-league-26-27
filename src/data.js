@@ -96,7 +96,7 @@ const data = {
     { id: "f10", home: "Fleetwood", away: "Crewe" },
   ],
   players: [
-    { id: "p20", name: "Davo Witts", points: 157 },
+    { id: "p20", name: "Davo Witts", points: 168 },
     { id: "p13", name: "Luke Witts", points: 144 },
     { id: "p23", name: "Will McMahon", points: 141 },
     { id: "p10", name: "Cameron Lawsey", points: 139 },
