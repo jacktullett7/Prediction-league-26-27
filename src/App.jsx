@@ -143,13 +143,31 @@ export default function App() {
         @media (prefers-reduced-motion: no-preference) {
           .fade-in { animation: fadeIn 0.4s ease both; }
         }
+        .snow { position: absolute; top: -14px; color: rgba(255,255,255,0.55); animation: snowFall linear infinite; }
+        @keyframes snowFall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(260px) rotate(180deg); } }
+        @media (prefers-reduced-motion: reduce) { .snow { animation: none; top: 30px; } }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
       `}</style>
 
       {/* HEADER */}
-      <header style={{ background: "var(--navy)", color: "#F6F4EC" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "20px 20px 0" }}>
+      <header style={{ background: "var(--navy)", color: "#F6F4EC", position: "relative", overflow: "hidden" }}>
+        {data.seasonalBanner && (
+          <>
+            <div aria-hidden="true" style={{ height: 6, background: "repeating-linear-gradient(135deg, #C23B3B 0 10px, #F6F4EC 10px 20px)" }} />
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+              {[6, 14, 23, 31, 42, 51, 60, 68, 77, 85, 93].map((left, i) => (
+                <span key={i} className="snow" style={{ left: left + "%", animationDelay: (i * 0.9) + "s", animationDuration: (7 + (i % 4) * 2) + "s", fontSize: 8 + (i % 3) * 3 }}>❄</span>
+              ))}
+            </div>
+          </>
+        )}
+        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "20px 20px 0", position: "relative" }}>
           <h1 className="disp" style={{ fontSize: 26, fontWeight: 700, margin: 0 }}>{data.leagueName}</h1>
+          {data.seasonalBanner && (
+            <div className="disp" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8, padding: "4px 12px", borderRadius: 999, background: "#C23B3B", border: "1px solid rgba(255,255,255,0.35)", fontSize: 12, letterSpacing: "0.08em" }}>
+              <span aria-hidden="true">🎄</span>{data.seasonalBanner}<span aria-hidden="true">⚽</span>
+            </div>
+          )}
         </div>
 
         {/* SCOREBOARD HERO */}
