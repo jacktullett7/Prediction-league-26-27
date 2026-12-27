@@ -143,6 +143,11 @@ export default function App() {
         @media (prefers-reduced-motion: no-preference) {
           .fade-in { animation: fadeIn 0.4s ease both; }
         }
+        .fw { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); opacity: 0; animation: fwBurst 3.6s ease-out infinite; }
+        @keyframes fwBurst { 0% { opacity: 0; transform: rotate(var(--a)) translateX(0) scale(1); } 6% { opacity: 1; } 70% { opacity: 0.9; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(0.3); } }
+        .twinkle { position: absolute; color: #FFD966; animation: twinkle 2.4s ease-in-out infinite; }
+        @keyframes twinkle { 0%,100% { opacity: 0.2; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.2); } }
+        @media (prefers-reduced-motion: reduce) { .fw { animation: none; opacity: 0.8; transform: rotate(var(--a)) translateX(var(--d)); } .twinkle { animation: none; opacity: 0.7; } }
         .snow { position: absolute; top: -14px; color: rgba(255,255,255,0.55); animation: snowFall linear infinite; }
         @keyframes snowFall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(260px) rotate(180deg); } }
         @media (prefers-reduced-motion: reduce) { .snow { animation: none; top: 30px; } }
@@ -151,7 +156,31 @@ export default function App() {
 
       {/* HEADER */}
       <header style={{ background: "var(--navy)", color: "#F6F4EC", position: "relative", overflow: "hidden" }}>
-        {data.seasonalBanner && (
+        {data.seasonalBanner && data.seasonalTheme === "nye" && (
+          <>
+            <div aria-hidden="true" style={{ height: 6, background: "repeating-linear-gradient(135deg, #E8B33A 0 10px, #0B1E3F 10px 20px)" }} />
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(ellipse at 70% 0%, rgba(232,179,58,0.14), transparent 60%)" }} />
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+              {[
+                { x: 14, y: 38, d: 0, c: "#FFD966", r: 46 },
+                { x: 46, y: 24, d: 1.2, c: "#FF6B8A", r: 56 },
+                { x: 78, y: 44, d: 2.3, c: "#7FD6FF", r: 50 },
+                { x: 92, y: 22, d: 0.6, c: "#B58CFF", r: 42 },
+                { x: 30, y: 62, d: 1.8, c: "#7DFFB0", r: 40 },
+              ].map((b, bi) => (
+                <div key={bi} style={{ position: "absolute", left: b.x + "%", top: b.y + "%", width: 0, height: 0 }}>
+                  {Array.from({ length: 14 }).map((_, i) => (
+                    <span key={i} className="fw" style={{ "--a": (i * 360 / 14) + "deg", "--d": b.r + "px", "--c": b.c, animationDelay: b.d + "s" }} />
+                  ))}
+                </div>
+              ))}
+              {[[8, 14], [24, 70], [38, 12], [58, 66], [66, 14], [84, 72], [97, 50]].map(([l, t], i) => (
+                <span key={i} className="twinkle" style={{ left: l + "%", top: t + "%", fontSize: 9 + (i % 3) * 3, animationDelay: (i * 0.35) + "s" }}>✦</span>
+              ))}
+            </div>
+          </>
+        )}
+        {data.seasonalBanner && data.seasonalTheme !== "nye" && (
           <>
             <div aria-hidden="true" style={{ height: 6, background: "repeating-linear-gradient(135deg, #C23B3B 0 10px, #F6F4EC 10px 20px)" }} />
             <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -164,8 +193,8 @@ export default function App() {
         <div style={{ maxWidth: 1000, margin: "0 auto", padding: "20px 20px 0", position: "relative" }}>
           <h1 className="disp" style={{ fontSize: 26, fontWeight: 700, margin: 0 }}>{data.leagueName}</h1>
           {data.seasonalBanner && (
-            <div className="disp" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8, padding: "4px 12px", borderRadius: 999, background: "#C23B3B", border: "1px solid rgba(255,255,255,0.35)", fontSize: 12, letterSpacing: "0.08em" }}>
-              <span aria-hidden="true">🎄</span>{data.seasonalBanner}<span aria-hidden="true">⚽</span>
+            <div className="disp" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8, padding: "4px 12px", borderRadius: 999, background: data.seasonalTheme === "nye" ? "#E8B33A" : "#C23B3B", color: data.seasonalTheme === "nye" ? "#0B1E3F" : "inherit", fontWeight: data.seasonalTheme === "nye" ? 700 : 400, border: "1px solid rgba(255,255,255,0.35)", fontSize: 12, letterSpacing: "0.08em" }}>
+              <span aria-hidden="true">{data.seasonalTheme === "nye" ? "🎆" : "🎄"}</span>{data.seasonalBanner}<span aria-hidden="true">{data.seasonalTheme === "nye" ? "🥂" : "⚽"}</span>
             </div>
           )}
         </div>
